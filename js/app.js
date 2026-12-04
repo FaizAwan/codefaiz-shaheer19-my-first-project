@@ -2,8 +2,12 @@
    ELITE XI - Interactions & Data
    Preloader, navbar, mobile menu, reveal on scroll,
    countdown, counters, tabs, standings, World Cup nations,
-   legends, squad, contact form and back-to-top.
-   Edit the data arrays below to update content.
+   club directory with search, legends, squad, contact form
+   and back-to-top.
+
+   DATA NOTE: rosters reflect data up to the knowledge cutoff.
+   Verify against official FIFA and club sources before publishing.
+   To add more players, push objects into `clubs[i].players`.
    ========================================================= */
 
 (function () {
@@ -33,8 +37,7 @@
     { club: "Old Mill FC", p: 28, w: 4, d: 6, l: 18, gf: 21, ga: 55 }
   ];
 
-  /* World Cup nations - confederation used for filtering.
-     Squads listed are illustrative highlights; verify before publishing. */
+  /* World Cup nations - confederation used for filtering. */
   const nations = [
     {
       name: "Argentina", flag: "AR", conf: "CONMEBOL", coach: "Lionel Scaloni",
@@ -209,6 +212,195 @@
     }
   ];
 
+  /* Club directory. Each club lists its league and first-team players.
+     Shirt numbers omitted to keep the list compact. Verify before publishing. */
+  const clubs = [
+    {
+      name: "Real Madrid", league: "La Liga", city: "Madrid", coach: "Xabi Alonso", stadium: "Santiago Bernabéu",
+      players: [
+        { name: "Kylian Mbappé", pos: "Forward", nation: "France" },
+        { name: "Vinícius Júnior", pos: "Winger", nation: "Brazil" },
+        { name: "Jude Bellingham", pos: "Midfielder", nation: "England" },
+        { name: "Aurélien Tchouaméni", pos: "Midfielder", nation: "France" },
+        { name: "Thibaut Courtois", pos: "Goalkeeper", nation: "Belgium" },
+        { name: "Rodrygo", pos: "Forward", nation: "Brazil" }
+      ]
+    },
+    {
+      name: "FC Barcelona", league: "La Liga", city: "Barcelona", coach: "Hansi Flick", stadium: "Camp Nou",
+      players: [
+        { name: "Robert Lewandowski", pos: "Forward", nation: "Poland" },
+        { name: "Lamine Yamal", pos: "Winger", nation: "Spain" },
+        { name: "Pedri", pos: "Midfielder", nation: "Spain" },
+        { name: "Raphinha", pos: "Winger", nation: "Brazil" },
+        { name: "Frenkie de Jong", pos: "Midfielder", nation: "Netherlands" },
+        { name: "Wojciech Szczęsny", pos: "Goalkeeper", nation: "Poland" }
+      ]
+    },
+    {
+      name: "Atlético Madrid", league: "La Liga", city: "Madrid", coach: "Diego Simeone", stadium: "Metropolitano",
+      players: [
+        { name: "Antoine Griezmann", pos: "Forward", nation: "France" },
+        { name: "Julián Álvarez", pos: "Forward", nation: "Argentina" },
+        { name: "Alexander Sørloth", pos: "Forward", nation: "Norway" },
+        { name: "Jan Oblak", pos: "Goalkeeper", nation: "Slovenia" }
+      ]
+    },
+    {
+      name: "Manchester City", league: "Premier League", city: "Manchester", coach: "Pep Guardiola", stadium: "Etihad Stadium",
+      players: [
+        { name: "Erling Haaland", pos: "Forward", nation: "Norway" },
+        { name: "Kevin De Bruyne", pos: "Midfielder", nation: "Belgium" },
+        { name: "Bernardo Silva", pos: "Midfielder", nation: "Portugal" },
+        { name: "Rodri", pos: "Midfielder", nation: "Spain" },
+        { name: "Rúben Dias", pos: "Defender", nation: "Portugal" },
+        { name: "Jérémy Doku", pos: "Winger", nation: "Belgium" }
+      ]
+    },
+    {
+      name: "Liverpool", league: "Premier League", city: "Liverpool", coach: "Arne Slot", stadium: "Anfield",
+      players: [
+        { name: "Mohamed Salah", pos: "Winger", nation: "Egypt" },
+        { name: "Virgil van Dijk", pos: "Defender", nation: "Netherlands" },
+        { name: "Alisson", pos: "Goalkeeper", nation: "Brazil" },
+        { name: "Cody Gakpo", pos: "Forward", nation: "Netherlands" },
+        { name: "Wataru Endō", pos: "Midfielder", nation: "Japan" }
+      ]
+    },
+    {
+      name: "Arsenal", league: "Premier League", city: "London", coach: "Mikel Arteta", stadium: "Emirates Stadium",
+      players: [
+        { name: "Bukayo Saka", pos: "Winger", nation: "England" },
+        { name: "Martin Ødegaard", pos: "Midfielder", nation: "Norway" },
+        { name: "David Raya", pos: "Goalkeeper", nation: "Spain" },
+        { name: "Gabriel Magalhães", pos: "Defender", nation: "Brazil" }
+      ]
+    },
+    {
+      name: "Chelsea", league: "Premier League", city: "London", coach: "Enzo Maresca", stadium: "Stamford Bridge",
+      players: [
+        { name: "Enzo Fernández", pos: "Midfielder", nation: "Argentina" },
+        { name: "Cole Palmer", pos: "Midfielder", nation: "England" },
+        { name: "Nicolas Jackson", pos: "Forward", nation: "Senegal" },
+        { name: "Reece James", pos: "Defender", nation: "England" }
+      ]
+    },
+    {
+      name: "Manchester United", league: "Premier League", city: "Manchester", coach: "Rúben Amorim", stadium: "Old Trafford",
+      players: [
+        { name: "Bruno Fernandes", pos: "Midfielder", nation: "Portugal" },
+        { name: "Marcus Rashford", pos: "Winger", nation: "England" },
+        { name: "Alejandro Garnacho", pos: "Winger", nation: "Argentina" },
+        { name: "Andre Onana", pos: "Goalkeeper", nation: "Cameroon" }
+      ]
+    },
+    {
+      name: "Tottenham Hotspur", league: "Premier League", city: "London", coach: "Thomas Frank", stadium: "Tottenham Hotspur Stadium",
+      players: [
+        { name: "Son Heung-min", pos: "Forward", nation: "South Korea" },
+        { name: "Dominic Solanke", pos: "Forward", nation: "England" },
+        { name: "James Maddison", pos: "Midfielder", nation: "England" }
+      ]
+    },
+    {
+      name: "Bayern Munich", league: "Bundesliga", city: "Munich", coach: "Vincent Kompany", stadium: "Allianz Arena",
+      players: [
+        { name: "Harry Kane", pos: "Forward", nation: "England" },
+        { name: "Jamal Musiala", pos: "Midfielder", nation: "Germany" },
+        { name: "Joshua Kimmich", pos: "Midfielder", nation: "Germany" },
+        { name: "Manuel Neuer", pos: "Goalkeeper", nation: "Germany" },
+        { name: "Kim Min-jae", pos: "Defender", nation: "South Korea" }
+      ]
+    },
+    {
+      name: "Bayer Leverkusen", league: "Bundesliga", city: "Leverkusen", coach: "Erik ten Hag", stadium: "BayArena",
+      players: [
+        { name: "Florian Wirtz", pos: "Midfielder", nation: "Germany" },
+        { name: "Granit Xhaka", pos: "Midfielder", nation: "Switzerland" },
+        { name: "Victor Boniface", pos: "Forward", nation: "Nigeria" }
+      ]
+    },
+    {
+      name: "Borussia Dortmund", league: "Bundesliga", city: "Dortmund", coach: "Nuri Şahin", stadium: "Signal Iduna Park",
+      players: [
+        { name: "Serhou Guirassy", pos: "Forward", nation: "Guinea" },
+        { name: "Karim Adeyemi", pos: "Winger", nation: "Germany" },
+        { name: "Gregor Kobel", pos: "Goalkeeper", nation: "Switzerland" }
+      ]
+    },
+    {
+      name: "Inter Milan", league: "Serie A", city: "Milan", coach: "Cristian Chivu", stadium: "San Siro",
+      players: [
+        { name: "Lautaro Martínez", pos: "Forward", nation: "Argentina" },
+        { name: "Marcus Thuram", pos: "Forward", nation: "France" },
+        { name: "Nicolò Barella", pos: "Midfielder", nation: "Italy" },
+        { name: "Piotr Zieliński", pos: "Midfielder", nation: "Poland" },
+        { name: "Yann Sommer", pos: "Goalkeeper", nation: "Switzerland" }
+      ]
+    },
+    {
+      name: "AC Milan", league: "Serie A", city: "Milan", coach: "Massimiliano Allegri", stadium: "San Siro",
+      players: [
+        { name: "Rafael Leão", pos: "Winger", nation: "Portugal" },
+        { name: "Christian Pulisic", pos: "Winger", nation: "USA" },
+        { name: "Mike Maignan", pos: "Goalkeeper", nation: "France" },
+        { name: "Santiago Giménez", pos: "Forward", nation: "Mexico" }
+      ]
+    },
+    {
+      name: "Juventus", league: "Serie A", city: "Turin", coach: "Igor Tudor", stadium: "Allianz Stadium",
+      players: [
+        { name: "Dušan Vlahović", pos: "Forward", nation: "Serbia" },
+        { name: "Weston McKennie", pos: "Midfielder", nation: "USA" },
+        { name: "Teun Koopmeiners", pos: "Midfielder", nation: "Netherlands" },
+        { name: "Michele Di Gregorio", pos: "Goalkeeper", nation: "Italy" }
+      ]
+    },
+    {
+      name: "Napoli", league: "Serie A", city: "Naples", coach: "Antonio Conte", stadium: "Diego Armando Maradona",
+      players: [
+        { name: "Romelu Lukaku", pos: "Forward", nation: "Belgium" },
+        { name: "Khvicha Kvaratskhelia", pos: "Winger", nation: "Georgia" },
+        { name: "Victor Osimhen", pos: "Forward", nation: "Nigeria" },
+        { name: "Alex Meret", pos: "Goalkeeper", nation: "Italy" }
+      ]
+    },
+    {
+      name: "Paris Saint-Germain", league: "Ligue 1", city: "Paris", coach: "Luis Enrique", stadium: "Parc des Princes",
+      players: [
+        { name: "Ousmane Dembélé", pos: "Winger", nation: "France" },
+        { name: "Achraf Hakimi", pos: "Defender", nation: "Morocco" },
+        { name: "Vitinha", pos: "Midfielder", nation: "Portugal" },
+        { name: "Gianluigi Donnarumma", pos: "Goalkeeper", nation: "Italy" },
+        { name: "Marquinhos", pos: "Defender", nation: "Brazil" }
+      ]
+    },
+    {
+      name: "Al Nassr", league: "Saudi Pro League", city: "Riyadh", coach: "Jorge Jesus", stadium: "Al Awwal Park",
+      players: [
+        { name: "Cristiano Ronaldo", pos: "Forward", nation: "Portugal" },
+        { name: "Sadio Mané", pos: "Forward", nation: "Senegal" },
+        { name: "Marcelo Brozović", pos: "Midfielder", nation: "Croatia" }
+      ]
+    },
+    {
+      name: "Inter Miami", league: "MLS", city: "Miami", coach: "Javier Mascherano", stadium: "Chase Stadium",
+      players: [
+        { name: "Lionel Messi", pos: "Forward", nation: "Argentina" },
+        { name: "Luis Suárez", pos: "Forward", nation: "Uruguay" },
+        { name: "Jordi Alba", pos: "Defender", nation: "Spain" },
+        { name: "Sergio Busquets", pos: "Midfielder", nation: "Spain" }
+      ]
+    },
+    {
+      name: "LA Galaxy", league: "MLS", city: "Los Angeles", coach: "Greg Vanney", stadium: "Dignity Health Sports Park",
+      players: [
+        { name: "Riqui Puig", pos: "Midfielder", nation: "Spain" },
+        { name: "Gabriel Pec", pos: "Forward", nation: "Brazil" }
+      ]
+    }
+  ];
+
   /* Legends & global stars */
   const legends = [
     { name: "Lionel Messi", nation: "Argentina", pos: "Forward", club: "Inter Miami", highlight: "8× Ballon d'Or · 2022 World Cup winner", initials: "LM" },
@@ -235,6 +427,8 @@
   const $$ = (sel, scope = document) => Array.from(scope.querySelectorAll(sel));
   const escapeHtml = (str) =>
     String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const initialsOf = (name) =>
+    name.split(" ").filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
   /* ---------- Preloader ---------- */
   function initPreloader() {
@@ -376,7 +570,7 @@
   function matchCard(m, isResult) {
     const badgeText = m.result === "win" ? "WIN" : m.result === "draw" ? "DRAW" : "LOSS";
     const status = isResult
-      ? `<span class="badge ${m.result}">${badgeText}</span><span>${escapeHtml(m.venue || "Full time")}</span>`
+      ? `<span class="badge ${m.result}">${badgeText}</span><span>Full time</span>`
       : `<span>${escapeHtml(m.date)}</span><span>${escapeHtml(m.venue)}</span>`;
     const scoreHome = `<span class="score">${isResult ? m.hs : "-"}</span>`;
     const scoreAway = `<span class="score">${isResult ? m.as : "-"}</span>`;
@@ -398,7 +592,7 @@
   }
 
   function initTabs() {
-    const tabs = $$(".tab");
+    const tabs = $$(".tab[data-tab]");
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         tabs.forEach((t) => {
@@ -430,12 +624,11 @@
         const pts = t.w * 3 + t.d;
         const gd = t.gf - t.ga;
         const gdText = gd > 0 ? `+${gd}` : gd;
-        const initials = t.club.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
         const highlight = t.club === "Elite XI FC" ? "highlight" : "";
         return `
           <tr class="${highlight}">
             <td>${i + 1}</td>
-            <td class="club"><span class="mini-crest">${escapeHtml(initials)}</span>${escapeHtml(t.club)}</td>
+            <td class="club"><span class="mini-crest">${escapeHtml(initialsOf(t.club))}</span>${escapeHtml(t.club)}</td>
             <td>${t.p}</td>
             <td>${t.w}</td>
             <td>${t.d}</td>
@@ -457,7 +650,7 @@
     const confs = ["All", ...new Set(nations.map((n) => n.conf))];
     wrap.innerHTML = confs
       .map(
-        (c) => `<button class="tab ${c === activeConf ? "active" : ""}" data-conf="${c}" role="tab">${c}</button>`
+        (c) => `<button class="tab ${c === activeConf ? "active" : ""}" data-conf="${escapeHtml(c)}" role="tab">${escapeHtml(c)}</button>`
       )
       .join("");
 
@@ -548,6 +741,157 @@
     renderConfFilter();
     renderNations();
     renderNationDetail();
+  }
+
+  /* ---------- Club directory ---------- */
+  let activeLeague = "All";
+  let activeClub = null;
+
+  function renderLeagueFilter() {
+    const wrap = $("#leagueFilter");
+    if (!wrap) return;
+    const leagues = ["All", ...new Set(clubs.map((c) => c.league))];
+    wrap.innerHTML = leagues
+      .map(
+        (l) => `<button class="tab ${l === activeLeague ? "active" : ""}" data-league="${escapeHtml(l)}" role="tab">${escapeHtml(l)}</button>`
+      )
+      .join("");
+
+    $$(".tab", wrap).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLeague = btn.dataset.league;
+        activeClub = null;
+        renderLeagueFilter();
+        renderClubs();
+        renderClubDetail();
+      });
+    });
+  }
+
+  function renderClubs() {
+    const grid = $("#clubGrid");
+    if (!grid) return;
+    const list = activeLeague === "All" ? clubs : clubs.filter((c) => c.league === activeLeague);
+
+    grid.innerHTML = list
+      .map(
+        (c) => `
+        <button class="club-card glass ${activeClub === c.name ? "selected" : ""}" data-club="${escapeHtml(c.name)}">
+          <span class="mini-crest-lg">${escapeHtml(initialsOf(c.name))}</span>
+          <span class="club-name">${escapeHtml(c.name)}</span>
+          <span class="club-league">${escapeHtml(c.league)}</span>
+        </button>`
+      )
+      .join("");
+
+    $$(".club-card", grid).forEach((card) => {
+      card.addEventListener("click", () => {
+        activeClub = card.dataset.club;
+        renderClubs();
+        renderClubDetail();
+        const detail = $("#clubDetail");
+        if (detail && window.innerWidth < 960) {
+          detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  }
+
+  function renderClubDetail() {
+    const box = $("#clubDetail");
+    if (!box) return;
+    const club = clubs.find((c) => c.name === activeClub);
+
+    if (!club) {
+      box.innerHTML = `<p class="muted detail-empty">Choose a club above to view its first-team players.</p>`;
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="detail-head">
+        <div>
+          <span class="eyebrow">${escapeHtml(club.league)}</span>
+          <h3>${escapeHtml(club.name)}</h3>
+          <div class="club-meta">
+            <span>Coach: <strong>${escapeHtml(club.coach)}</strong></span>
+            <span>Stadium: <strong>${escapeHtml(club.stadium)}</strong></span>
+            <span>City: <strong>${escapeHtml(club.city)}</strong></span>
+          </div>
+        </div>
+        <span class="detail-flag">${escapeHtml(initialsOf(club.name))}</span>
+      </div>
+      <div class="player-table-wrap">
+        <table class="players-table">
+          <thead>
+            <tr><th class="left">Player</th><th>Position</th><th class="left">Nationality</th></tr>
+          </thead>
+          <tbody>
+            ${club.players
+              .map(
+                (p) => `
+              <tr>
+                <td class="left name">${escapeHtml(p.name)}</td>
+                <td>${escapeHtml(p.pos)}</td>
+                <td class="left">${escapeHtml(p.nation)}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  /* Global search across all clubs and players */
+  function initSearch() {
+    const input = $("#playerSearch");
+    const results = $("#searchResults");
+    if (!input || !results) return;
+
+    const runSearch = () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) {
+        results.innerHTML = "";
+        return;
+      }
+
+      const clubHits = clubs
+        .filter((c) => c.name.toLowerCase().includes(q))
+        .map(
+          (c) => `
+          <div class="search-hit glass">
+            <div><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.city)} &middot; Coach ${escapeHtml(c.coach)}</small></div>
+            <span class="tag">Club</span>
+          </div>`
+        );
+
+      const playerHits = [];
+      clubs.forEach((c) => {
+        c.players.forEach((p) => {
+          if (p.name.toLowerCase().includes(q)) {
+            playerHits.push(`
+              <div class="search-hit glass">
+                <div><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(c.name)} &middot; ${escapeHtml(p.pos)} &middot; ${escapeHtml(p.nation)}</small></div>
+                <span class="tag">Player</span>
+              </div>`);
+          }
+        });
+      });
+
+      const hits = [...clubHits, ...playerHits].slice(0, 12);
+      results.innerHTML = hits.length
+        ? hits.join("")
+        : `<p class="muted detail-empty">No players or clubs match "${escapeHtml(input.value.trim())}".</p>`;
+    };
+
+    input.addEventListener("input", runSearch);
+  }
+
+  function initClubs() {
+    if (!$("#clubGrid")) return;
+    renderLeagueFilter();
+    renderClubs();
+    renderClubDetail();
+    initSearch();
   }
 
   /* ---------- Legends ---------- */
@@ -653,6 +997,7 @@
     renderStandings();
     initTabs();
     initWorldCup();
+    initClubs();
     initCountdown();
     initCounters();
     initContactForm();

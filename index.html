@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELITE XI | Where Football Lives</title>
-  <meta name="description" content="ELITE XI - where football lives. Fixtures, results, standings, World Cup teams, star players and news." />
+  <meta name="description" content="ELITE XI - where football lives. Fixtures, results, standings, World Cup teams, clubs, star players and news." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230a1128' stroke='%235b7cff' stroke-width='6'/%3E%3Ctext x='50' y='62' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EEX%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -30,6 +31,7 @@
         <a href="#matches">Matches</a>
         <a href="#standings">Standings</a>
         <a href="#worldcup">World Cup</a>
+        <a href="#clubs">Clubs</a>
         <a href="#legends">Legends</a>
         <a href="#squad">Squad</a>
         <a href="#news">News</a>
@@ -170,7 +172,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">FIFA World Cup 2026</span>
           <h2>The Nations</h2>
-          <p class="section-sub">Select a nation to see its key players and head coach.</p>
+          <p class="section-sub">Select a nation to see its key players and head coach. Squad data reflects my knowledge cutoff; verify before publishing.</p>
         </div>
 
         <div class="team-filter reveal" id="teamFilter" role="tablist" aria-label="Filter teams by confederation"></div>
@@ -181,8 +183,32 @@
       </div>
     </section>
 
+    <!-- Clubs -->
+    <section class="section section-alt" id="clubs">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">Club Directory</span>
+            <h2>Clubs &amp; Players</h2>
+            <p class="section-sub">Browse the biggest clubs in world football and their first-team players.</p>
+          </div>
+          <div class="search-box">
+            <input id="playerSearch" type="search" placeholder="Search player or club..." aria-label="Search players or clubs" />
+          </div>
+        </div>
+
+        <div class="team-filter reveal" id="leagueFilter" role="tablist" aria-label="Filter clubs by league"></div>
+
+        <div class="club-grid" id="clubGrid"></div>
+
+        <div class="club-detail glass reveal" id="clubDetail" aria-live="polite"></div>
+
+        <div class="search-results" id="searchResults" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- Legends & Stars -->
-    <section class="section section-alt" id="legends">
+    <section class="section" id="legends">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Icons of the Game</span>
@@ -195,7 +221,7 @@
     </section>
 
     <!-- Squad -->
-    <section class="section" id="squad">
+    <section class="section section-alt" id="squad">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">First Team</span>
@@ -207,7 +233,7 @@
     </section>
 
     <!-- News -->
-    <section class="section section-alt" id="news">
+    <section class="section" id="news">
       <div class="container">
         <div class="section-head section-head-row reveal">
           <div>
@@ -314,15 +340,15 @@
       </div>
       <div>
         <h4>Players</h4>
+        <a href="#clubs">Clubs</a>
         <a href="#legends">Legends</a>
-        <a href="#squad">Squad</a>
         <a href="#news">News</a>
       </div>
       <div>
         <h4>Follow</h4>
-        <a href="#home">Instagram</a>
-        <a href="#home">X / Twitter</a>
-        <a href="#home">YouTube</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
     <div class="container footer-bottom">
