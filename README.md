@@ -2,4 +2,4 @@
 
 Built by **SHAHEER SHAHID** with CodeFaiz Studio.
 
-Live website: https://codefaiz.smartestdeveloper.tech/laalflamekitchen/my-first-project/
+Live website: https://codefaiz.smartestdeveloper.tech/shaheer19/my-first-project/
