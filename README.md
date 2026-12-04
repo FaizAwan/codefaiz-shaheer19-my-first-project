@@ -1,2 +1,5 @@
-# codefaiz-laalflamekitchen-my-first-project
-My first project by SHAHEER SHAHID
+# My first project
+
+Built by **SHAHEER SHAHID** with CodeFaiz Studio.
+
+Live website: https://codefaiz.smartestdeveloper.tech/laalflamekitchen/my-first-project/
