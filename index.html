@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northshore FC | Premium Football Club</title>
-  <meta name="description" content="Northshore FC - premium modern football club. Fixtures, results, standings, squad and news." />
+  <title>ELITE XI | Where Football Lives</title>
+  <meta name="description" content="ELITE XI - where football lives. Fixtures, results, standings, World Cup teams, star players and news." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -14,21 +14,23 @@
 
   <!-- Preloader -->
   <div class="preloader" id="preloader">
-    <div class="preloader-crest">NF</div>
+    <div class="preloader-crest">EX</div>
   </div>
 
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand">
-        <span class="brand-mark">NF</span>
-        <span class="brand-text">NORTHSHORE<small>FOOTBALL CLUB</small></span>
+        <span class="brand-mark">EX</span>
+        <span class="brand-text">ELITE XI<small>WHERE FOOTBALL LIVES</small></span>
       </a>
 
       <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#matches">Matches</a>
         <a href="#standings">Standings</a>
+        <a href="#worldcup">World Cup</a>
+        <a href="#legends">Legends</a>
         <a href="#squad">Squad</a>
         <a href="#news">News</a>
         <a href="#contact">Contact</a>
@@ -54,18 +56,18 @@
 
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="eyebrow reveal">Season 2025/26 &middot; Premier Division</span>
+          <span class="eyebrow reveal">Season 2025/26 &middot; World Football</span>
           <h1 class="hero-title reveal">
-            Born on the coast.<br />
-            <span class="text-gradient">Built to win.</span>
+            ELITE XI<br />
+            <span class="text-gradient">Where football lives.</span>
           </h1>
           <p class="hero-lead reveal">
-            Northshore FC blends disciplined football, bold attacking identity and a
-            passionate home crowd. Follow every kick, every goal and every story.
+            Your home for the beautiful game. Follow club fixtures, the road to the World Cup,
+            and the stars who make the world stop to watch.
           </p>
           <div class="hero-cta reveal">
             <a href="#matches" class="btn btn-primary">View fixtures</a>
-            <a href="#news" class="btn btn-ghost">Latest news <span class="arrow">&rarr;</span></a>
+            <a href="#worldcup" class="btn btn-ghost">World Cup teams <span class="arrow">&rarr;</span></a>
           </div>
         </div>
 
@@ -73,8 +75,8 @@
           <div class="next-match-label">Next match</div>
           <div class="teams">
             <div class="team">
-              <div class="crest">NF</div>
-              <span>Northshore</span>
+              <div class="crest">EX</div>
+              <span>Elite XI FC</span>
             </div>
             <div class="vs">VS</div>
             <div class="team">
@@ -102,15 +104,15 @@
             <span class="stat-label">Years of history</span>
           </div>
           <div class="stat reveal">
-            <span class="stat-number" data-count="12">0</span>
-            <span class="stat-label">Major trophies</span>
+            <span class="stat-number" data-count="48">0</span>
+            <span class="stat-label">World Cup teams</span>
           </div>
           <div class="stat reveal">
-            <span class="stat-number" data-count="48000">0</span>
-            <span class="stat-label">Stadium capacity</span>
+            <span class="stat-number" data-count="1000">0</span>
+            <span class="stat-label">Star players tracked</span>
           </div>
           <div class="stat reveal">
-            <span class="stat-number" data-count="1250000">0</span>
+            <span class="stat-number" data-count="12500000">0</span>
             <span class="stat-label">Global fans</span>
           </div>
         </div>
@@ -162,6 +164,36 @@
       </div>
     </section>
 
+    <!-- World Cup -->
+    <section class="section" id="worldcup">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FIFA World Cup 2026</span>
+          <h2>The Nations</h2>
+          <p class="section-sub">Select a nation to see its key players and head coach.</p>
+        </div>
+
+        <div class="team-filter reveal" id="teamFilter" role="tablist" aria-label="Filter teams by confederation"></div>
+
+        <div class="nation-grid" id="nationGrid"></div>
+
+        <div class="nation-detail glass reveal" id="nationDetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Legends & Stars -->
+    <section class="section section-alt" id="legends">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Icons of the Game</span>
+          <h2>Legends &amp; Stars</h2>
+          <p class="section-sub">The players fans around the world talk about every matchday.</p>
+        </div>
+
+        <div class="legend-grid" id="legendGrid"></div>
+      </div>
+    </section>
+
     <!-- Squad -->
     <section class="section" id="squad">
       <div class="container">
@@ -179,7 +211,7 @@
       <div class="container">
         <div class="section-head section-head-row reveal">
           <div>
-            <span class="eyebrow">Club Media</span>
+            <span class="eyebrow">Media</span>
             <h2>Latest News</h2>
           </div>
           <a href="#news" class="btn btn-ghost btn-sm">All stories &rarr;</a>
@@ -187,21 +219,21 @@
 
         <div class="news-grid">
           <article class="news-card glass reveal">
-            <div class="news-tag">Matchday</div>
-            <h3>Late winner seals a famous comeback at Harbour Arena</h3>
-            <p>Two goals down at half-time, the team responded with courage and character to claim all three points.</p>
+            <div class="news-tag">World Cup</div>
+            <h3>Qualifiers race heats up as group favourites fight for places</h3>
+            <p>Several heavyweights face must-win ties this month as the path to the finals takes shape across every confederation.</p>
             <div class="news-meta">2 days ago &middot; 4 min read</div>
           </article>
           <article class="news-card glass reveal">
             <div class="news-tag">Transfers</div>
-            <h3>Club confirms signing of promising young midfielder</h3>
+            <h3>Elite XI confirms signing of promising young midfielder</h3>
             <p>The 21-year-old joins on a five-year deal with a view to becoming a long-term fixture in midfield.</p>
             <div class="news-meta">4 days ago &middot; 3 min read</div>
           </article>
           <article class="news-card glass reveal">
-            <div class="news-tag">Academy</div>
-            <h3>Academy graduates shine in the youth cup final</h3>
-            <p>A new generation of talent is announcing itself, with three youth players featuring in the winning side.</p>
+            <div class="news-tag">Legends</div>
+            <h3>Golden generation of strikers rewriting the record books</h3>
+            <p>From goal tallies to trophy cabinets, the current crop of forwards is setting standards that will be talked about for decades.</p>
             <div class="news-meta">1 week ago &middot; 5 min read</div>
           </article>
         </div>
@@ -225,11 +257,11 @@
       <div class="container contact-grid">
         <div class="reveal">
           <span class="eyebrow">Get in touch</span>
-          <h2>Contact the club</h2>
+          <h2>Contact ELITE XI</h2>
           <p class="muted">Questions about tickets, membership, sponsorship or media? Send us a message and our team will respond within two working days.</p>
           <ul class="contact-info">
             <li><strong>Address</strong>1 Harbour Way, Northshore</li>
-            <li><strong>Email</strong>info@northshorefc.com</li>
+            <li><strong>Email</strong>info@elitexi.com</li>
             <li><strong>Phone</strong>+44 20 7946 0123</li>
           </ul>
         </div>
@@ -269,22 +301,22 @@
     <div class="container footer-grid">
       <div>
         <a href="#home" class="brand">
-          <span class="brand-mark">NF</span>
-          <span class="brand-text">NORTHSHORE<small>FOOTBALL CLUB</small></span>
+          <span class="brand-mark">EX</span>
+          <span class="brand-text">ELITE XI<small>WHERE FOOTBALL LIVES</small></span>
         </a>
-        <p class="muted">Excellence on and off the pitch since 1933.</p>
+        <p class="muted">Where football lives. Passion, precision and the world's best players.</p>
       </div>
       <div>
-        <h4>Club</h4>
+        <h4>Explore</h4>
         <a href="#matches">Fixtures</a>
         <a href="#standings">Standings</a>
-        <a href="#squad">Squad</a>
+        <a href="#worldcup">World Cup</a>
       </div>
       <div>
-        <h4>Support</h4>
-        <a href="#tickets">Tickets</a>
-        <a href="#contact">Membership</a>
-        <a href="#contact">Contact</a>
+        <h4>Players</h4>
+        <a href="#legends">Legends</a>
+        <a href="#squad">Squad</a>
+        <a href="#news">News</a>
       </div>
       <div>
         <h4>Follow</h4>
@@ -294,7 +326,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>&copy; <span id="year"></span> Northshore Football Club. All rights reserved.</span>
+      <span>&copy; <span id="year"></span> ELITE XI. All rights reserved.</span>
     </div>
   </footer>
 
